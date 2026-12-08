@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de Pemberley</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div id="login">
+  <div class="mural" id="mural" aria-hidden="true"></div><div class="sombra"></div>
+  <div class="marca">Pemberley</div>
+  <div class="caixa">
+    <h1>Entre na sua biblioteca</h1>
+    <p>Livros, membros e empréstimos em um só lugar.</p>
+    <form id="f-login">
+      <label>Usuário ou e-mail<input name="usuario" autocomplete="username" required></label>
+      <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <p id="erro-login" role="alert"></p>
+      <button class="go">Entrar</button>
+    </form>
+    <p><button class="sm" type="button" data-abrir="m-conta">Criar conta de cliente</button></p>
+  </div>
+</div>
+
+<div class="app">
+<header>
+  <div class="top">
+    <h1>Biblioteca de Pemberley</h1>
+    <div class="lado">
+      <div class="svc"><span id="s-livros">livros</span><span id="s-membros">membros</span><span id="s-emprestimos">empréstimos</span></div>
+      <span id="ola"></span><button class="sm" id="sair">Sair</button>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-tab="livros" aria-selected="true">Catálogo</button>
+    <button role="tab" data-tab="membros" aria-selected="false">Membros</button>
+    <button role="tab" data-tab="emprestimos" aria-selected="false">Empréstimos</button>
+    <button role="tab" data-tab="avaliados" aria-selected="false">Avaliados</button>
+  </nav>
+</header>
+<main>
+  
+  <section id="livros">
+    <div class="hero"><h2>Sua próxima leitura começa aqui</h2><p>Cuide do acervo e acompanhe cada empréstimo.</p><button class="go novo" type="button" data-abrir="m-livro">Cadastrar livro</button></div>
+    <div class="stats" id="stats"></div>
+    <h2>Adicionados recentemente</h2><div class="fileira" id="recentes"></div>
+    <h2>Catálogo</h2>
+    <input class="busca" id="busca" type="search" placeholder="Buscar por título ou autor" aria-label="Buscar livros">
+    <div class="filtros" id="filtros">
+      <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-f="livres" aria-pressed="false">Disponíveis</button>
+      <button type="button" data-f="fora" aria-pressed="false">Emprestados</button>
+      <button type="button" data-f="favoritos" aria-pressed="false">♥ Favoritos</button>
+    </div>
+    <div class="grade" id="l-livros"></div>
+    <p><button class="go" type="button" id="ver-mais" hidden>Mostrar mais livros</button></p>
+    <p><button class="sm" type="button" id="mais">Procurar na Open Library o que digitei na busca</button></p>
+  </section>
+
+  <section id="membros" hidden>
+    <button class="go novo" type="button" data-abrir="m-membro">Cadastrar membro</button>
+    <input class="busca" id="busca-membro" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar membros">
+    <div class="grade" id="l-membros"></div>
+  </section>
+
+  <section id="emprestimos" hidden>
+    <div class="card"><h2>Novo empréstimo</h2>
+      <form id="f-emp">
+        <label>Livro disponível<select name="livroId" id="sel-livro" required></select></label>
+        <label>Membro<select name="membroId" id="sel-membro" required></select></label>
+        <button class="go" id="btn-emp">Emprestar livro</button>
+      </form></div>
+    <div class="card"><h2>Empréstimos</h2><div id="l-emp"></div></div>
+  </section>
+  <section id="avaliados" hidden>
+    <h2>Livros avaliados</h2>
+    <div class="grade" id="l-avaliados"></div>
+  </section>
+  <section id="detalhe" hidden></section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+
+<dialog id="m-livro" aria-label="Cadastrar livro"><h2>Cadastrar livro</h2>
+      <form id="f-livro">
+        <label>Título<input name="titulo" required></label>
+        <label>Autor<input name="autor" required></label>
+        <label>Capa (opcional)<input name="imagem" type="file" accept="image/*"></label>
+        <button class="go">Cadastrar livro</button>
+      <p class="erro" role="alert"></p><button class="sm" type="button" data-fechar>Cancelar</button></form></dialog>
+<dialog id="m-membro" aria-label="Cadastrar membro"><h2>Cadastrar membro</h2>
+      <form id="f-membro">
+        <label>Nome<input name="nome" required></label>
+        <label>E-mail<input name="email" type="email" required></label>
+        <label>Foto (opcional)<input name="imagem" type="file" accept="image/*"></label>
+        <button class="go">Cadastrar membro</button>
+      <p class="erro" role="alert"></p><button class="sm" type="button" data-fechar>Cancelar</button></form></dialog>
+<dialog id="m-conta" aria-label="Criar conta"><h2>Criar conta</h2>
+  <form id="f-conta">
+    <label>Nome<input name="nome" required></label>
+    <label>E-mail<input name="email" type="email" required></label>
+    <label>Senha (mínimo 6)<input name="senha" type="password" minlength="6" required></label>
+    <button class="go">Criar conta</button>
+    <p class="erro" role="alert"></p>
+    <button class="sm" type="button" data-fechar>Cancelar</button>
+  </form>
+</dialog>
+<dialog id="m-resenhas" aria-label="Resenhas"><h2>Resenhas</h2>
+  <div id="l-resenhas"></div>
+  <form id="f-resenha">
+    <label>Estrelas<select name="estrelas"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+    <label>Comentário<input name="comentario" maxlength="2000" required></label>
+    <button class="go">Publicar</button>
+  </form>
+  <p class="erro" role="alert"></p><button class="sm" type="button" data-fechar>Fechar</button>
+</dialog>
+<dialog id="m-emp" aria-label="Editar empréstimo"><h2>Editar empréstimo</h2>
+  <form id="f-editar-emp">
+    <label>Livro<select name="livroId" required></select></label>
+    <label>Membro<select name="membroId" required></select></label>
+    <button class="go">Salvar</button>
+    <p class="erro" role="alert"></p>
+    <button class="sm" type="button" data-fechar>Cancelar</button>
+  </form>
+</dialog>
+<script src="js/api.js"></script>
+<script src="js/telas.js"></script>
+<script src="js/app.js"></script>
+<script src="js/extras.js"></script>
+</body>
+</html>
